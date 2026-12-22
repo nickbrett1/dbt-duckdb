@@ -15,6 +15,7 @@ annotated-types==0.7.0
 anyio==4.13.0
     # via
     #   httpx
+    #   httpx2
     #   jupyter-server
 argon2-cffi==25.1.0
     # via jupyter-server
@@ -103,17 +104,22 @@ fastjsonschema==2.21.2
 fqdn==1.5.1
     # via jsonschema
 h11==0.16.0
-    # via httpcore
+    # via
+    #   httpcore
+    #   httpcore2
 httpcore==1.0.9
     # via httpx
+httpcore2==2.18.1
+    # via httpx2
 httpx==0.29.0
-    # via
-    #   -r requirements.in
-    #   jupyterlab
+    # via -r requirements.in
+httpx2==2.18.1
+    # via jupyterlab
 idna==3.18
     # via
     #   anyio
     #   httpx
+    #   httpx2
     #   jsonschema
     #   requests
 importlib-metadata==8.9.0
@@ -155,7 +161,7 @@ jsonschema[format-nongpl]==4.26.0
     #   nbformat
 jsonschema-specifications==2025.9.1
     # via jsonschema
-jupyter-builder==1.0.2
+jupyter-builder==1.4.0
     # via jupyterlab
 jupyter-client==8.8.0
     # via
@@ -184,11 +190,11 @@ jupyter-server==2.20.0
     #   notebook-shim
 jupyter-server-terminals==0.5.4
     # via jupyter-server
-jupyterlab==4.6.6
+jupyterlab==4.7.0
     # via -r requirements.in
 jupyterlab-pygments==0.3.0
     # via nbconvert
-jupyterlab-server==2.28.0
+jupyterlab-server==2.29.0
     # via jupyterlab
 lark==1.3.1
     # via rfc3987-syntax
@@ -406,6 +412,10 @@ traitlets==5.15.1
     #   nbclient
     #   nbconvert
     #   nbformat
+truststore==0.10.5
+    # via
+    #   httpcore2
+    #   httpx2
 typing-extensions==4.15.0
     # via
     #   anyio
@@ -413,6 +423,7 @@ typing-extensions==4.15.0
     #   dbt-adapters
     #   dbt-common
     #   dbt-core
+    #   httpx2
     #   mashumaro
     #   metricflow
     #   opentelemetry-api
