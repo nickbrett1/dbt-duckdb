@@ -118,7 +118,10 @@ def drop_mart_tables_from_d1(tables: list, d1_mode: str, work_dir: str) -> None:
         for table in tables:
             f.write(f"DROP TABLE IF EXISTS {table};\n")
 
-    drop_cmd = f"npx wrangler@latest d1 execute wdi {flag} --file {drop_sql_file} --yes"
+    # npx --yes: npx itself asks "Ok to proceed? (y)" before fetching wrangler@latest,
+    # which blocks forever on a TTY-less CI agent. The trailing --yes is wrangler's
+    # own confirmation flag and does not answer npx's prompt.
+    drop_cmd = f"npx --yes wrangler@latest d1 execute wdi {flag} --file {drop_sql_file} --yes"
     subprocess.run(drop_cmd, shell=True, check=True)
     print(f"Dropped {len(tables)} tables from D1 database 'wdi'.")
 
@@ -187,7 +190,8 @@ def split_file(file_path: str, max_lines: int = 50000) -> list:
 
 def update_d1_table_from_dump(sql_dump_file: str, d1_mode: str) -> None:
     flag = "--local" if d1_mode == "local" else "--remote"
-    update_cmd = f"npx wrangler@latest d1 execute wdi {flag} --file {sql_dump_file} --yes"
+    # npx --yes as above: keep npx from prompting before wrangler runs.
+    update_cmd = f"npx --yes wrangler@latest d1 execute wdi {flag} --file {sql_dump_file} --yes"
     max_retries = 3
     attempt = 0
     while attempt < max_retries:
