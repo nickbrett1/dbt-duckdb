@@ -74,7 +74,7 @@ dbt-core==1.12.8
     #   dbt-postgres
 dbt-core-experimental-parser==2.0.11
     # via dbt-core
-dbt-duckdb==1.11.0
+dbt-duckdb==1.12.0
     # via -r requirements.in
 dbt-extractor==0.6.0
     # via dbt-core
